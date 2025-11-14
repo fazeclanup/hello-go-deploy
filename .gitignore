@@ -1,0 +1,17 @@
+# General
+.DS_Store
+*.swp
+*.swo
+*.tmp
+*.log
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Node/Go/Rust/Python vendor caches (if added later)
+node_modules/
+venv/
+ target/
+ vendor/

@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-apps
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: gitops
+    app.kubernetes.io/name: app-of-apps
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/hello-go-deploy.git
+    targetRevision: HEAD
+    path: argocd/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - PrunePropagationPolicy=foreground
+      - ApplyOutOfSyncOnly=true
+  revisionHistoryLimit: 3
