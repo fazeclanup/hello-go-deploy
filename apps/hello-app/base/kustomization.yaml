@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: hello
+
+# Optionally add ingress.yaml by uncommenting it in resources below
+resources:
+  - deployment.yaml
+  - service.yaml
+  # - ingress.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: hello
+  app.kubernetes.io/managed-by: kustomize
+
+commonAnnotations:
+  gitops.cto.new/maintainer: platform-team
+
+images:
+  - name: nginx
+    newName: nginx
+    newTag: "1.25"

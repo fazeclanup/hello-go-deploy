@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namePrefix: prod-
+namespace: hello
+
+resources:
+  - ../../base
+
+# Override image tag for prod
+images:
+  - name: nginx
+    newTag: "1.25"
+
+# Increase replica count for prod
+replicas:
+  - name: hello-app
+    count: 3
+
+# Tighter resource limits for prod
+patchesStrategicMerge:
+  - patch-resources.yaml
